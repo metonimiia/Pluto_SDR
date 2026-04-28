@@ -6,6 +6,8 @@
 #include <complex.h>
 #include <vector>
 
+#include "ofdm.h"
+
 #define BUFFER_SIZE 1920 * 2
 
 typedef struct sdr_config_s{
@@ -67,14 +69,48 @@ typedef struct test_set_s{
     std::vector<double> fft_out_abs;
     std::vector<int> ted_err_idx;
     std::vector<int> ted_indexes; 
+    // OFDM test
+    int ofdm_nc = 8;
+    int ofdm_cp = 1;
+    int ofdm_start_index = 0;
+    double ofdm_sync_metric_max = 0.0;
+
+    std::vector<double> ofdm_sync_metric;
+    std::vector<std::complex<double>> ofdm_tx_symbols;
+    std::vector<std::complex<double>> ofdm_tx_time;
+    std::vector<std::complex<double>> ofdm_rx_time;
+    std::vector<std::complex<double>> ofdm_synced_time;
+    std::vector<std::complex<double>> ofdm_rx_symbols;
+
+    // OFDM fields used by the UI from ofdm/pluto_ui.cpp
+    ofdm_params_t params;
+    std::vector<std::complex<double>> modulated_symbols;
+    std::vector<double> carrier_map;
+    std::vector<std::complex<double>> ofdm_tx_samples;
+    std::vector<std::complex<double>> ofdm_rx_samples;
+    std::vector<std::complex<double>> ofdm_symbol_no_cp;
+    std::vector<std::complex<double>> fft_symbol;
+    std::vector<double> fft_magnitude;
+    std::vector<std::complex<double>> rx_data_symbols;
+    int detected_symbol_start = 0;
+    int detected_symbols_in_buffer = 0;
+    double detected_cp_metric = 0.0;
+
+    ofdm_params_t ofdm_params;
+    std::vector<double> ofdm_carrier_map;
+    int ofdm_detected_symbols_in_buffer = 0;
+    double ofdm_detected_cp_metric = 0.0;
 } test_set_t;
 
 // Инициализация
 typedef struct sdr_global_s{
     bool running;
+    bool use_ofdm = false;
     test_set_t test_set;
     test_set_t test_rx_sdr;
     test_set_t test_bpsk_barker13;
+    test_set_t test_bpsk_ofdm;
+    test_set_t test_ofdm;
     sdr_config_t sdr_config;
     sdr_phy_t phy;
     SoapySDRDevice *sdr;
@@ -100,6 +136,9 @@ void prepare_test_tx_buffer(sdr_global_t *sdr);
 void calculate_test_set(sdr_global_t *sdr);
 void test_rx_sdr(sdr_global_t *sdr);
 void test_rx_bpsk_barker13(sdr_global_t *sdr);
-
+void test_ofdm_simple(sdr_global_t *sdr);
+void test_ofdm_bpsk(sdr_global_t *sdr);
 void run_sdr(sdr_global_t *sdr);
-
+void prepare_test_tx_buffer_ofdm(sdr_global_t *sdr);
+void process_realtime_ofdm(sdr_global_t *sdr);
+void test_bpsk_ofdm_loopback(sdr_global_t *sdr);

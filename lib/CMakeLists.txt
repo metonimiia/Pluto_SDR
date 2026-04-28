@@ -1,13 +1,18 @@
 set(SOURCES bit_generation.cpp
             modulation.cpp
             pulse_shaping.cpp
-            math_operations.cpp)
-
+            math_operations.cpp
+            ofdm.cpp
+            freq_sync.cpp
+            time_sync.cpp)
 
 set(HEADERS bit_generation.h
             modulation.h
             pulse_shaping.h
-            math_operations.h)
+            math_operations.h
+            ofdm.h
+            freq_sync.h
+            time_sync.h)
 
 
 

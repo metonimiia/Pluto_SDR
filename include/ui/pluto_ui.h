@@ -14,6 +14,10 @@ void test_rx_from_sdr_freq_sync(sdr_global_t *sdr, test_set_t &test_set);
 void test_rx_from_sdr_barker_corr(sdr_global_t *sdr,  test_set_t &test_set);
 void test_rx_from_sdr_barker_demodulation(sdr_global_t *sdr,  test_set_t &test_set);
 void show_tx_data(sdr_global_t *sdr);
+void test_bpsk_ofdm_tx(sdr_global_t *sdr);
+void test_bpsk_ofdm_rx(sdr_global_t *sdr);
+void test_bpsk_ofdm_demod(sdr_global_t *sdr);
+void show_realtime_ofdm_window(sdr_global_t *sdr);
 
 void show_main_window(sdr_global_t *sdr);
 void show_properties_window(sdr_global_t *sdr);

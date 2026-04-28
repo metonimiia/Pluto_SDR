@@ -1,4 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
+project(sdrLessons)
+
 set(CMAKE_CXX_STANDARD 20)
 
 set(THIRD_PARTY_DIR ${PROJECT_SOURCE_DIR}/thirdparty)
@@ -18,13 +20,9 @@ include_directories(${SDL2_INCLUDE_DIRS})
 find_package(OpenGL REQUIRED)
 find_package(GLEW REQUIRED)
 
-# FFTW3
-# find_package(FFTW3 REQUIRED)
-
 include_directories(${INCLUDE_DIR})
 include_directories(${INCLUDE_DIR}/ui)
 include_directories(${INCLUDE_LIB_DIR})
-
 
 # ImGui
 add_library(imgui STATIC
@@ -54,13 +52,7 @@ add_subdirectory(./lib)
 
 set(SOURCES ${SRC_DIR}/main.cpp
             ${SRC_DIR}/pluto_sdr_lib.cpp
-            ${SRC_DIR}/ui/pluto_ui.cpp
-            ${INCLUDE_LIB_DIR}/time_sync.cpp
-            ${INCLUDE_LIB_DIR}/freq_sync.cpp
-            ${INCLUDE_LIB_DIR}/bit_generation.cpp
-            ${INCLUDE_LIB_DIR}/math_operations.cpp
-            ${INCLUDE_LIB_DIR}/modulation.cpp
-            ${INCLUDE_LIB_DIR}/pulse_shaping.cpp)
+            ${SRC_DIR}/ui/pluto_ui.cpp)
 
 add_executable(main ${SOURCES})
 target_link_libraries(main PRIVATE imgui implot ${SDL2_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRARIES} ${SoapySDR_LIBRARIES} mylib fftw3)
